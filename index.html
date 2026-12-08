@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B1120">
+<title>Quick Capture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --font-ui:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --bg:#F3F5F9;--surface:#FFFFFF;--surface-2:#F8FAFC;--border:#E2E8F0;--border-strong:#CBD5E1;
+  --ink:#0F172A;--label:#475569;--muted:#5C6B82;
+  --blue:#0057A6;--blue-hi:#0B6BC4;--red:#C8102E;--tint:#EAF2FB;
+  --warn:#93370D;--warn-bg:#FFFAEB;--warn-line:#FEDF89;--ok:#0F7B55;
+  --glow-a:rgba(0,87,166,.12);--glow-b:rgba(200,16,46,.07);--accent-text:#0057A6;
+}
+@supports (color:light-dark(#000,#fff)){:root{
+  --bg:light-dark(#F3F5F9,#0B1120);--surface:light-dark(#FFFFFF,#131C2F);--surface-2:light-dark(#F8FAFC,#0F1728);
+  --border:light-dark(#E2E8F0,#25324A);--border-strong:light-dark(#CBD5E1,#34456A);
+  --ink:light-dark(#0F172A,#EEF2FA);--label:light-dark(#475569,#B8C4DA);--muted:light-dark(#5C6B82,#93A2BC);
+  --tint:light-dark(#EAF2FB,#17294A);--accent-text:light-dark(#0057A6,#8EC2FF);
+  --warn:light-dark(#93370D,#F7C46C);--warn-bg:light-dark(#FFFAEB,#2A2110);--warn-line:light-dark(#FEDF89,#5C4716);
+  --ok:light-dark(#0F7B55,#58D3A4);
+  --glow-a:light-dark(rgba(0,87,166,.12),rgba(60,130,240,.18));--glow-b:light-dark(rgba(200,16,46,.07),rgba(255,110,132,.10));
+}}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 var(--font-ui);
+  background:radial-gradient(700px 380px at 0% -8%,var(--glow-a),transparent 65%),radial-gradient(620px 340px at 110% -4%,var(--glow-b),transparent 62%),var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--blue),var(--red),var(--blue));z-index:5}
+main{max-width:640px;margin:0 auto;padding:22px 16px 150px}
+.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+h1{margin:2px 0 4px;font:600 34px/1.15 var(--font-display);letter-spacing:-.01em}
+.sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 30px -18px rgba(15,23,42,.28)}
+.label{display:block;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-2);font-weight:500;font-size:15px;transition:background .15s,border-color .15s,color .15s;cursor:pointer}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--blue-hi);outline-offset:2px}
+input.title,textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+textarea{min-height:34dvh;font-size:17px;line-height:1.6;resize:vertical;field-sizing:content;margin-bottom:8px}
+input.title:focus,textarea:focus{outline:0;border-color:var(--blue-hi);box-shadow:0 0 0 4px var(--tint)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+button{font:600 15px var(--font-ui);min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid var(--blue-hi);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{flex:1}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+.note>div{flex:1;min-width:0}
+.note b{display:block;font:600 18px var(--font-display)}
+.note small{color:var(--muted)}
+.note p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--label);font-size:15px}
+footer{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -10px 30px -20px rgba(15,23,42,.45);z-index:4}
+footer>div{max-width:608px;margin:0 auto}
+#status{min-height:20px;margin:0 0 6px;text-align:center;font-size:13px;font-weight:600;color:var(--ok)}
+#copy{width:100%;min-height:56px;font-size:18px;border:0;color:#fff;background:linear-gradient(180deg,var(--blue-hi),var(--blue));box-shadow:0 8px 20px -10px var(--blue)}
+.quiet{background:transparent}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.note>div.acts{flex:0 0 auto;display:flex;flex-direction:column;gap:6px}
+.badge{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--accent-text);font-size:12px;font-weight:600}
+.libbar{display:flex;gap:8px;margin-bottom:14px}
+.libbar button{flex:1}
+#done{width:100%;margin-top:12px}
+#out{height:34dvh;min-height:180px;field-sizing:fixed;font-size:15px}
+#send .row{margin-bottom:8px}
+#pasted{width:100%}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+  <div class="top"><p class="eyebrow">Talk it out</p><button id="theme" type="button">Light mode</button></div>
+  <h1 id="heading">Quick Capture</h1>
+  <div class="libbar"><button id="nav" type="button">Library (0)</button><button id="undo" type="button" hidden>Undo</button></div>
+
+  <div id="write">
+    <p class="sub">Tap the box, tap the microphone on your keyboard and say it all. Messy is fine.</p>
+    <section class="card">
+      <fieldset>
+        <legend class="label">Topic</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <label class="label" for="title">Title (optional)</label>
+      <input class="title" id="title" autocomplete="off">
+      <label class="label" for="body">Your words</label>
+      <textarea id="body" placeholder="Start talking…"></textarea>
+      <div class="meta"><span id="words">0 words</span><span>Files itself after 5 quiet minutes</span></div>
+      <button id="done" type="button">✓ Complete note</button>
+      <button id="clear" type="button" class="quiet" style="width:100%;margin-top:8px">Clear box</button>
+    </section>
+  </div>
+
+  <div id="library" hidden>
+    <section class="card"><div id="list"></div></section>
+    <button id="download" type="button" class="quiet">Download all as file</button>
+  </div>
+
+  <div id="send" hidden>
+    <section class="card">
+      <label class="label" for="out" id="outlabel">Text to send</label>
+      <textarea id="out" readonly></textarea>
+      <p class="sub">Paste it into Claude. If nothing pastes, press and hold in the box, then Select all and Copy.</p>
+      <div class="row"><button id="again" type="button">Copy again</button><button id="share" type="button" hidden>Share…</button></div>
+      <button id="pasted" type="button">✓ It arrived, mark as copied</button>
+    </section>
+  </div>
+</main>
+
+<footer><div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <button id="copy" type="button">Copy for Claude</button>
+</div></footer>
+
+<script>
+(function(){
+const KEY='quickCapture.v1',THEME='quickCapture.theme',IDLE=5*60*1000;
+const TOPICS=['Idea','Prompt','Study','Faith','To-do','Reflection','Other'];
+const HEADER='This is a copy from my Quick Capture note. It is raw voice dictation, so expect run-ons and misheard words.\nPlease clean it up without changing my meaning or adding ideas of your own, file it in my Obsidian vault by topic, and ask me about anything unclear.';
+const LEAD={'Idea':'This is an idea.','Prompt':'This is a prompt for you. I dictated it, so ask about anything unclear before acting on it.','Study':'This is study research.','Faith':'This is a faith note.','To-do':'This is a to-do.','Reflection':'This is a reflection.','Other':'This is a note.'};
+const $=id=>document.getElementById(id);
+const blank=t=>({id:null,title:'',topic:t||'Idea',body:'',t:0});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let state={draft:blank(),notes:[]},undoFn=null,broken=false,view='write';
+
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY));
+    if(s&&Array.isArray(s.notes)&&s.draft){
+      s.notes.forEach(n=>{if(!n.id)n.id=uid();});
+      s.draft=Object.assign(blank(),s.draft);
+      if(s.draft.body&&!s.draft.t)s.draft.t=Date.now();
+      state=s;
+    }
+  }catch(e){broken=true;}
+}
+function say(t){$('status').textContent=t;}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){broken=true;}
+  if(broken)say('Not saving on this browser. Copy before closing.');
+}
+function stamp(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+
+TOPICS.forEach(t=>{
+  const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');
+  i.type='radio';i.name='topic';i.value=t;s.textContent=t;l.append(i,s);$('chips').append(l);
+});
+const radios=()=>Array.from(document.getElementsByName('topic'));
+function words(){const n=($('body').value.trim().match(/\S+/g)||[]).length;$('words').textContent=n+(n===1?' word':' words');}
+function fill(){
+  $('title').value=state.draft.title;$('body').value=state.draft.body;
+  radios().forEach(r=>r.checked=r.value===state.draft.topic);words();
+}
+function edited(){
+  const d=state.draft;
+  d.title=$('title').value;d.body=$('body').value;
+  d.topic=(radios().find(r=>r.checked)||{value:'Idea'}).value;
+  d.t=Date.now();words();persist();if(!broken)say('');
+}
+
+/* Move the box into the library. An opened library note is updated in place. */
+function complete(){
+  const d=state.draft;
+  if(!d.body.trim())return false;
+  const title=d.title.trim(),body=d.body.trim();
+  const old=state.notes.find(n=>n.id===d.id);
+  if(old){
+    if(old.title!==title||old.body!==body||old.topic!==d.topic){Object.assign(old,{title,body,topic:d.topic,sent:false});}
+  }else{
+    state.notes.push({id:uid(),title,body,topic:d.topic,at:stamp(new Date()),sent:false});
+  }
+  state.draft=blank(d.topic);fill();persist();render();
+  return true;
+}
+function idleCheck(){
+  const d=state.draft;
+  if(d.body.trim()&&d.t&&Date.now()-d.t>=IDLE&&complete()&&!broken)say('Filed your last note in the library.');
+}
+
+function show(v){
+  view=v;
+  $('write').hidden=v!=='write';$('library').hidden=v!=='library';$('send').hidden=v!=='send';
+  $('heading').textContent=v==='write'?'Quick Capture':v==='send'?'Send':'Library';
+  $('copy').hidden=v==='send';
+  render();window.scrollTo(0,0);
+}
+function render(){
+  $('nav').textContent=view==='write'?'Library ('+state.notes.length+')':'\u2190 New note';
+  const box=$('list');box.textContent='';
+  if(!state.notes.length){const p=document.createElement('p');p.className='sub';p.textContent='No finished notes yet.';box.append(p);return;}
+  state.notes.slice().reverse().forEach(n=>{
+    const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x;};
+    const row=el('div','','note'),d=el('div'),s=el('small',n.topic+' \u00b7 '+n.at),acts=el('div','','acts'),open=el('button','Open'),del=el('button','Delete','quiet'),cp=el('button','Copy');
+    cp.onclick=()=>sendView([n],one(n),'One '+n.topic+' note');
+    if(n.sent)s.append(el('span','Copied','badge'));
+    d.append(el('b',n.title||n.body.split(/\s+/).slice(0,6).join(' ')),s,el('p',n.body));
+    open.onclick=()=>{
+      if(state.draft.id!==n.id)complete();
+      state.draft={id:n.id,title:n.title,topic:n.topic,body:n.body,t:Date.now()};
+      fill();persist();show('write');
+    };
+    del.onclick=()=>{
+      const i=state.notes.indexOf(n);state.notes.splice(i,1);persist();render();
+      offerUndo(()=>{state.notes.splice(i,0,n);});say('Note deleted.');
+    };
+    acts.append(cp,open,del);row.append(d,acts);box.append(row);
+  });
+}
+function offerUndo(fn){undoFn=fn;$('undo').hidden=false;}
+$('undo').onclick=()=>{
+  if(!undoFn)return;
+  undoFn();undoFn=null;$('undo').hidden=true;persist();render();say('Restored.');
+};
+
+$('title').addEventListener('input',edited);
+$('body').addEventListener('input',edited);
+$('chips').addEventListener('change',edited);
+$('done').onclick=()=>{
+  if(complete()){if(!broken)say('Saved to the library.');}else say('Say something first.');
+};
+$('clear').onclick=()=>{
+  const old=state.draft;
+  if(!old.body&&!old.title)return;
+  state.draft=blank(old.topic);fill();persist();say('Box cleared.');
+  offerUndo(()=>{complete();state.draft=Object.assign({},old,{t:Date.now()});fill();});
+};
+$('nav').onclick=()=>show(view==='write'?'library':'write');
+
+function text(list){
+  return HEADER+'\n\n'+list.map((n,i)=>'--- Note '+(i+1)+' of '+list.length+' ---\nTopic: '+n.topic+(n.title?'\nTitle: '+n.title:'')+'\nCaptured: '+n.at+'\n\n'+n.body).join('\n\n')+'\n\n--- End of Quick Capture ---\n';
+}
+/* Phones can report a copy that never happened, so nothing is marked until the user says it arrived. */
+let sending=[];
+function one(n){return (LEAD[n.topic]||LEAD.Other)+'\n\n'+(n.title?n.title+'\n\n':'')+n.body;}
+function sendView(list,out,label){sending=list;$('outlabel').textContent=label;$('out').value=out;show('send');tryCopy();}
+function selectOut(){const a=$('out');a.focus();a.setSelectionRange(0,a.value.length);}
+function tryCopy(){
+  const t=$('out').value;
+  const tried=()=>say('Tried to copy. Paste it to check.');
+  const no=()=>say('Copy did not work. Press and hold in the box.');
+  const old=()=>{selectOut();let done=false;try{done=document.execCommand('copy');}catch(e){}(done?tried:no)();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(tried,old);
+  else old();
+}
+$('copy').onclick=()=>{
+  complete();
+  if(!state.notes.length){say('Nothing to copy yet.');return;}
+  const unsent=state.notes.filter(n=>!n.sent);
+  const list=unsent.length?unsent:state.notes.slice();
+  const count=list.length+(list.length===1?' note':' notes');
+  sendView(list,text(list),unsent.length?count+' not yet sent':'All '+count+' (already marked copied)');
+};
+$('again').onclick=tryCopy;
+if(navigator.share){
+  $('share').hidden=false;
+  $('share').onclick=()=>navigator.share({text:$('out').value}).catch(e=>{if(e.name!=='AbortError')say('Share did not work. Press and hold in the box.');});
+}
+$('pasted').onclick=()=>{
+  const changed=sending.filter(n=>!n.sent);
+  changed.forEach(n=>n.sent=true);persist();show('write');
+  if(changed.length)offerUndo(()=>changed.forEach(n=>n.sent=false));
+  if(!broken)say('Marked as copied.');
+};
+$('download').onclick=()=>{
+  if(!state.notes.length){say('Nothing to download yet.');return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text(state.notes)],{type:'text/plain'}));
+  a.download='quick-capture-'+stamp(new Date()).replace(/[ :]/g,'-')+'.txt';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  say('Downloaded.');
+};
+
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Light mode':'Dark mode';
+  document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#0B1120':'#F3F5F9';
+}
+let theme='dark';try{if(localStorage.getItem(THEME)==='light')theme='light';}catch(e){}
+setTheme(theme);
+$('theme').onclick=()=>{
+  theme=theme==='dark'?'light':'dark';setTheme(theme);
+  try{localStorage.setItem(THEME,theme);}catch(e){}
+};
+
+setInterval(idleCheck,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)idleCheck();});
+load();fill();render();idleCheck();if(broken)persist();
+})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
